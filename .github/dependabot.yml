@@ -5,17 +5,25 @@ updates:
     schedule:
       interval: weekly
     groups:
-      npm-minor-and-patch:
+      npm-runtime:
+        dependency-type: production
         update-types: [minor, patch]
-      npm-security:
+      npm-development:
+        dependency-type: development
+        update-types: [minor, patch]
+      npm-security-runtime:
         applies-to: security-updates
-        patterns: ['*']
+        dependency-type: production
+      npm-security-development:
+        applies-to: security-updates
+        dependency-type: development
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
     groups:
-      actions-minor-and-patch:
+      actions:
         update-types: [minor, patch]
       actions-security:
         applies-to: security-updates
