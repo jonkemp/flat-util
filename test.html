@@ -12,7 +12,7 @@
     <script src="node_modules/mocha/mocha.js"></script>
     <script src="umd/index.js"></script>
     <script type="module">
-        import * as chai from './node_modules/chai/chai.js';
+        import * as chai from './node_modules/chai/index.js';
 
         window.chai = chai;
         window.testResult = import('./test.js').then(() => new Promise(resolve => {
